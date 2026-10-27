@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join a crew on Sendly</title>
+<meta name="robots" content="noindex">
+<style>
+:root { --bg:#FFFDF8; --text:#1F1C17; --muted:#5E584D; --line:#E6DFD2; --accent:#7A5B1E; --btn:#1F1C17; --onbtn:#FFFDF8; }
+@media (prefers-color-scheme: dark) { :root { --bg:#15130F; --text:#F5F2EA; --muted:#B9B2A4; --line:#2E2A23; --accent:#E9C987; --btn:#FFF8EC; --onbtn:#15130F; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+main { max-width:520px; margin:0 auto; padding:48px 16px 64px; display:grid; gap:18px; }
+h1 { font-size:1.9rem; line-height:1.2; margin:0; }
+p { margin:0; }
+.muted { color:var(--muted); }
+.code { font:600 1.6rem/1.2 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing:.12em; padding:14px 16px; border:1px solid var(--line); border-radius:12px; text-align:center; user-select:all; }
+.btn { display:block; text-align:center; background:var(--btn); color:var(--onbtn); font-weight:600; text-decoration:none; padding:14px 18px; border-radius:999px; }
+a { color:var(--accent); }
+ol { margin:0; padding-left:1.3em; } li { margin:.3em 0; }
+footer { margin-top:24px; color:var(--muted); font-size:.9rem; }
+</style>
+</head>
+<body>
+<main>
+<h1>You’re invited to a crew</h1>
+<div id="ok" hidden>
+  <p class="muted">Someone wants you in their Sendly crew. Crews share sessions, sends and beta.</p>
+  <div class="code" id="code" aria-label="Invite code"></div>
+  <p><a class="btn" id="open" href="#">Open in Sendly</a></p>
+  <p class="muted">Don't have Sendly yet? <a href="https://apps.apple.com/app/id6822311507">Get it on the App Store</a> (iPhone, iOS 18 or later), then:</p>
+  <ol class="muted"><li>Open Sendly and make an account (groups need one).</li><li>Go to <strong>Groups → Join a group → Enter a code</strong>.</li><li>Type the code above.</li></ol>
+</div>
+<div id="bad" hidden>
+  <p>This invite link looks broken. Ask whoever sent it for the 10-letter code, then in Sendly: <strong>Groups → Join a group → Enter a code</strong>.</p>
+</div>
+<footer><a href="../">Sendly</a> · <a href="../support/">Support</a> · <a href="../privacy/">Privacy Policy</a></footer>
+</main>
+<script>
+// Same rule as the app (SocialLink.normalize): 10 characters, no 0/O, 1/I/L; spaces and dashes dropped.
+var raw = (new URLSearchParams(location.search).get('c') || '').toUpperCase().replace(/[\s-]/g, '');
+if (/^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{10}$/.test(raw)) {
+  document.getElementById('code').textContent = raw.slice(0, 5) + ' ' + raw.slice(5);
+  document.getElementById('open').href = 'sendly://g/' + raw;
+  document.getElementById('ok').hidden = false;
+} else {
+  document.getElementById('bad').hidden = false;
+}
+</script>
+</body>
+</html>
